@@ -12,10 +12,34 @@ Algorithm:
 5.	Call the max_of_four function with the input integers and store the result in the greater variable
  
 Program:
-//type your code here
+```
+#include <stdio.h>
+
+int max_of_four(int a, int b, int c, int d) {
+    int max = a;
+    if (b > max) max = b;
+    if (c > max) max = c;
+    if (d > max) max = d;
+    return max;
+}
+
+int main() {
+    int n1, n2, n3, n4, greater;
+
+    printf("Enter four integers: ");
+    scanf("%d %d %d %d", &n1, &n2, &n3, &n4);
+
+    greater = max_of_four(n1, n2, n3, n4);
+
+    printf("The greatest number is: %d\n", greater);
+
+    return 0;
+}
+```
 
 Output:
-//paste your output here
+<img width="464" height="52" alt="image" src="https://github.com/user-attachments/assets/b498b8fd-cd10-4958-b1d4-e05be460073a" />
+
 
 Result:
 Thus, the program  that create a function to find the greatest number is verified successfully.
@@ -36,7 +60,7 @@ Algorithm:
 7.	Call the calculate_the_max function with input values.
  
 Program:
-//type your code here
+```
 
 Output:
 //paste your output here
@@ -86,12 +110,26 @@ Algorithm:
 
 
 Program:
-//type your code here
+```
+#include <stdio.h>
+
+int main() {
+    int n, sum = 0;
+    scanf("%d", &n);
+    int a[n];
+    
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &a[i]);
+        sum += a[i];
+    }
+    
+    printf("%d\n", sum);
+    return 0;
+}
+```
 
 Output:
-//paste your output here
-
- 
+<img width="401" height="93" alt="image" src="https://github.com/user-attachments/assets/c629c935-a71d-4d30-af40-63f5cab46fc7" />
 
 
 Result:
@@ -120,10 +158,38 @@ o	If a character is not a space, it may belong to a word. If it's the first non-
 
 
 Program:
-//type your code here
+```
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int main() {
+    char sentence[200];
+    int count = 0, i;
+    int inWord = 0;
+
+    printf("Enter a sentence: ");
+    fgets(sentence, sizeof(sentence), stdin);
+
+    for (i = 0; sentence[i] != '\0'; i++) {
+        if (!isspace(sentence[i]) && !ispunct(sentence[i])) {
+            if (inWord == 0) {
+                count++;
+                inWord = 1;
+            }
+        } else {
+            inWord = 0;
+        }
+    }
+
+    printf("Number of words: %d\n", count);
+    return 0;
+}
+```
 
 Output:
-//paste your output here
+<img width="607" height="73" alt="image" src="https://github.com/user-attachments/assets/90a0dbda-caea-444a-8fa3-4681689efd36" />
+
 
 
 
