@@ -9,14 +9,94 @@ Algorithm:
 4.	Call the search function and perform other linked list operations as needed.
  
 Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
 
-//type your code here
+struct Node 
+{
+    char data;
+    struct Node* next;
+};
+
+struct Node* createNode(char value) 
+{
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = value;
+    newNode->next = NULL;
+    return newNode;
+}
+
+void insertEnd(struct Node** head, char value) 
+{
+    struct Node* newNode = createNode(value);
+    if (*head == NULL) 
+	{
+        *head = newNode;
+        return;
+    }
+    struct Node* temp = *head;
+    while (temp->next != NULL) 
+	{
+        temp = temp->next;
+    }
+    temp->next = newNode;
+}
+
+void searchElement(struct Node* head, char key) 
+{
+    int position = 1;
+    struct Node* temp = head;
+    while (temp != NULL) 
+	{
+        if (temp->data == key) 
+		{
+            printf("\nElement '%c' found at position %d\n", key, position);
+            return;
+        }
+        temp = temp->next;
+        position++;
+    }
+    printf("\nElement '%c' not found in the list\n", key);
+}
+
+void display(struct Node* head) 
+{
+    if (head == NULL) 
+	{
+        printf("\nLinked List is empty!\n");
+        return;
+    }
+    printf("\nLinked List elements: ");
+    while (head != NULL) 
+	{
+        printf("%c -> ", head->data);
+        head = head->next;
+    }
+    printf("NULL\n");
+}
+
+int main() 
+{
+    struct Node* head = NULL;
+
+    insertEnd(&head, 'A');
+    insertEnd(&head, 'B');
+    insertEnd(&head, 'C');
+    insertEnd(&head, 'D');
+    insertEnd(&head, 'E');
+
+    display(head);
+
+    searchElement(head, 'C');
+    searchElement(head, 'X');
+
+    return 0;
+}
+```
 
 Output:
-
-//paste your output here
-
-
+<img width="671" height="145" alt="image" src="https://github.com/user-attachments/assets/46e2fd1c-02b9-444e-8156-519840340b71" />
 
 Result:
 Thus, the program to search a given element in the given linked list is verified successfully.
@@ -33,12 +113,72 @@ Algorithm:
 4.	Call the insert function and perform other linked list operations as needed.
  
 Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
 
-//type your code here
+struct Node 
+{
+    char data;
+    struct Node* next;
+};
 
+struct Node* createNode(char value) 
+{
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = value;
+    newNode->next = NULL;
+    return newNode;
+}
+
+void insertEnd(struct Node** head, char value) 
+{
+    struct Node* newNode = createNode(value);
+    if (*head == NULL) 
+	{
+        *head = newNode;
+        return;
+    }
+    struct Node* temp = *head;
+    while (temp->next != NULL) 
+	{
+        temp = temp->next;
+    }
+    temp->next = newNode;
+}
+
+void display(struct Node* head) 
+{
+    if (head == NULL) 
+	{
+        printf("\nLinked List is empty!\n");
+        return;
+    }
+    printf("\nLinked List elements: ");
+    while (head != NULL) 
+	{
+        printf("%c -> ", head->data);
+        head = head->next;
+    }
+    printf("NULL\n");
+}
+
+int main() {
+    struct Node* head = NULL;
+
+    insertEnd(&head, 'A');
+    insertEnd(&head, 'B');
+    insertEnd(&head, 'C');
+    insertEnd(&head, 'D');
+
+    display(head);
+
+    return 0;
+}
+```
 Output:
 
-//paste your output here
+<img width="579" height="58" alt="image" src="https://github.com/user-attachments/assets/f063a9e9-b7bc-4161-8ca8-107f2686bdd8" />
 
  
 Result:
@@ -57,13 +197,73 @@ Algorithm:
 4.	Move to the next node by updating the temp pointer to point to the next node (temp = temp->next).
  
 Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
 
-//type your code here
+struct Node {
+    char data;
+    struct Node* prev;
+    struct Node* next;
+};
+
+struct Node* createNode(char value) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = value;
+    newNode->prev = NULL;
+    newNode->next = NULL;
+    return newNode;
+}
+
+void insertEnd(struct Node** head, char value) {
+    struct Node* newNode = createNode(value);
+    if (*head == NULL) {
+        *head = newNode;
+        return;
+    }
+    struct Node* temp = *head;
+    while (temp->next != NULL) 
+	{
+        temp = temp->next;
+    }
+    temp->next = newNode;
+    newNode->prev = temp;
+}
+
+void traverse(struct Node* head) 
+{
+    struct Node* temp = head;
+    if (temp == NULL) 
+	{
+        printf("\nDoubly Linked List is empty!\n");
+        return;
+    }
+    printf("\nDoubly Linked List elements: ");
+    while (temp != NULL)
+	 {
+        printf("%c <-> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+
+int main() {
+    struct Node* head = NULL;
+
+    insertEnd(&head, 'A');
+    insertEnd(&head, 'B');
+    insertEnd(&head, 'C');
+    insertEnd(&head, 'D');
+
+    traverse(head);
+
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
-
+<img width="705" height="46" alt="image" src="https://github.com/user-attachments/assets/b277eb84-8802-4dc5-9958-28a59818b916" />
 
 Result:
 Thus, the program to traverse a doubly linked list is verified successfully. 
@@ -82,12 +282,73 @@ Algorithm:
 5.	Set the new node's prev pointer to the last node and update the last node's next pointer to the new node.
  
 Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
 
-//type your code here
+struct Node {
+    char data;
+    struct Node* prev;
+    struct Node* next;
+};
+
+struct Node* createNode(char value) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = value;
+    newNode->prev = NULL;
+    newNode->next = NULL;
+    return newNode;
+}
+
+void insertEnd(struct Node** head, char value) {
+    struct Node* newNode = createNode(value);
+    if (*head == NULL) {
+        *head = newNode;
+        return;
+    }
+    struct Node* temp = *head;
+    while (temp->next != NULL) {
+        temp = temp->next;
+    }
+    temp->next = newNode;
+    newNode->prev = temp;
+}
+
+void display(struct Node* head) {
+    if (head == NULL) {
+        printf("\nDoubly Linked List is empty!\n");
+        return;
+    }
+    printf("\nDoubly Linked List elements: ");
+    while (head != NULL) {
+        printf("%c <-> ", head->data);
+        head = head->next;
+    }
+    printf("NULL\n");
+}
+
+int main() {
+    struct Node* head = NULL;
+
+    insertEnd(&head, 'A');
+    insertEnd(&head, 'B');
+    insertEnd(&head, 'C');
+    insertEnd(&head, 'D');
+
+    display(head);
+
+    insertEnd(&head, 'E'); // inserting new element
+
+    display(head);
+
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+<img width="783" height="96" alt="image" src="https://github.com/user-attachments/assets/3f7ea625-a488-4ac7-b316-92d5cbf63096" />
+
 
 
 Result:
@@ -125,14 +386,105 @@ o	If the element is not found in any node, print a message indicating the elemen
 
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node* next;
+};
+
+struct Node* createNode(int value) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = value;
+    newNode->next = NULL;
+    return newNode;
+}
+
+void insertEnd(struct Node** head, int value) {
+    struct Node* newNode = createNode(value);
+    if (*head == NULL) {
+        *head = newNode;
+        return;
+    }
+    struct Node* temp = *head;
+    while (temp->next != NULL) {
+        temp = temp->next;
+    }
+    temp->next = newNode;
+}
+
+void deleteElement(struct Node** head, int key) {
+    if (*head == NULL) {
+        printf("\nLinked List is empty!\n");
+        return;
+    }
+
+    struct Node* temp = *head;
+    struct Node* prev = NULL;
+
+    if (temp != NULL && temp->data == key) {
+        *head = temp->next;
+        free(temp);
+        printf("\nElement %d deleted from the list.\n", key);
+        return;
+    }
+
+    while (temp != NULL && temp->data != key) {
+        prev = temp;
+        temp = temp->next;
+    }
+
+    if (temp == NULL) {
+        printf("\nElement %d not found in the list.\n", key);
+        return;
+    }
+
+    prev->next = temp->next;
+    free(temp);
+    printf("\nElement %d deleted from the list.\n", key);
+}
+
+void display(struct Node* head) {
+    if (head == NULL) {
+        printf("\nLinked List is empty!\n");
+        return;
+    }
+    printf("\nLinked List elements: ");
+    while (head != NULL) {
+        printf("%d -> ", head->data);
+        head = head->next;
+    }
+    printf("NULL\n");
+}
+
+int main() {
+    struct Node* head = NULL;
+
+    insertEnd(&head, 10);
+    insertEnd(&head, 20);
+    insertEnd(&head, 30);
+    insertEnd(&head, 40);
+    insertEnd(&head, 50);
+
+    display(head);
+
+    deleteElement(&head, 30);
+    display(head);
+
+    deleteElement(&head, 10);
+    display(head);
+
+    deleteElement(&head, 100);
+    display(head);
+
+    return 0;
+}
+```
 
 Output:
-
-//paste your output here
-
-
-
+<img width="736" height="320" alt="image" src="https://github.com/user-attachments/assets/bff87378-01ef-4d15-be53-dc136cf4153e" />
 
 
 Result:
